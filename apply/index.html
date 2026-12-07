@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>انضم لفريق SmartCash POS</title>
+<meta name="description" content="انضم لفريق مناديب SmartCash POS. عمولة لحد 50 دينار للنسخة، وصرف خلال 24 ساعة.">
+<meta property="og:title" content="انضم لفريق مناديب SmartCash POS">
+<meta property="og:description" content="عمولة لحد 50 دينار للنسخة · صرف خلال 24 ساعة · بدون خبرة">
+<meta name="theme-color" content="#0b1020">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1020;--or:#f97316;--or2:#ea580c;--ink:#f8fafc;--mut:#94a3b8;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Cairo,system-ui,sans-serif;overflow-x:hidden}
+.blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.55;z-index:0;animation:float 14s ease-in-out infinite}
+.b1{width:340px;height:340px;background:#f97316;top:-120px;right:-100px}
+.b2{width:300px;height:300px;background:#4f46e5;bottom:-100px;left:-90px;animation-delay:-5s}
+.b3{width:200px;height:200px;background:#06b6d4;top:45%;left:60%;opacity:.25;animation-delay:-9s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,40px) scale(1.12)}}
+main{position:relative;z-index:1;max-width:460px;margin:0 auto;padding:28px 18px 40px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;margin-bottom:26px}
+.logo i{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-style:normal;font-size:21px;background:linear-gradient(135deg,#fdba74,var(--or) 55%,var(--or2));box-shadow:0 0 24px rgba(249,115,22,.55)}
+h1{font-size:clamp(30px,8vw,40px);line-height:1.15;font-weight:900}
+h1 span{background:linear-gradient(90deg,#fdba74,var(--or));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);margin:10px 0 20px}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:22px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center;backdrop-filter:blur(8px)}
+.chip b{display:block;font-size:20px;font-weight:900;color:#fdba74}
+.chip small{color:var(--mut);font-size:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;backdrop-filter:blur(14px);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}
+input,select{width:100%;font:16px Cairo,sans-serif;color:var(--ink);background:rgba(255,255,255,.07);border:1.5px solid var(--line);border-radius:13px;padding:12px 13px;transition:border-color .2s,background .2s}
+input::placeholder{color:#64748b}
+select option{color:#0f172a}
+input:focus,select:focus{outline:none;border-color:var(--or);background:rgba(249,115,22,.08)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;min-height:46px;border-radius:13px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 15px Cairo;cursor:pointer;transition:all .2s}
+.seg button.on{background:var(--or);border-color:var(--or);box-shadow:0 6px 18px rgba(249,115,22,.4)}
+.loc{width:100%;margin-top:12px;min-height:46px;border-radius:13px;border:1.5px dashed var(--line);background:transparent;color:var(--ink);font:700 15px Cairo;cursor:pointer}
+.loc.ok{border-style:solid;border-color:#22c55e;color:#86efac}
+.go{width:100%;margin-top:18px;min-height:54px;border:0;border-radius:15px;color:#fff;font:900 18px Cairo;cursor:pointer;background:linear-gradient(135deg,var(--or),var(--or2));box-shadow:0 10px 28px rgba(234,88,12,.45);position:relative;overflow:hidden;transition:transform .15s}
+.go:active{transform:scale(.97)}
+.go::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(100%);animation:shine 2.8s infinite}
+@keyframes shine{to{transform:translateX(-100%)}}
+.go:disabled{opacity:.6}
+.hp{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden;clip:rect(0 0 0 0)}
+.err{color:#fca5a5;font-size:13px;min-height:18px;margin-top:8px;text-align:center}
+.fine{color:#64748b;font-size:12px;text-align:center;margin-top:12px}
+.in{opacity:0;transform:translateY(18px);animation:in .7s cubic-bezier(.2,.8,.2,1) forwards}
+.d1{animation-delay:.05s}.d2{animation-delay:.15s}.d3{animation-delay:.25s}.d4{animation-delay:.35s}.d5{animation-delay:.45s}
+@keyframes in{to{opacity:1;transform:none}}
+#done{display:none;text-align:center;padding:30px 10px}
+.check{width:96px;height:96px;margin:0 auto 16px;border-radius:50%;background:linear-gradient(135deg,#22c55e,#15803d);display:grid;place-items:center;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:pop .5s cubic-bezier(.2,1.6,.4,1) both,ring 1.8s .5s infinite}
+.check svg{width:50px;stroke:#fff;stroke-width:4;fill:none;stroke-dasharray:50;stroke-dashoffset:50;animation:draw .5s .35s forwards}
+@keyframes pop{from{transform:scale(0)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes ring{70%{box-shadow:0 0 0 22px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+#done h2{font-size:26px;font-weight:900}
+#done p{color:var(--mut);margin-top:8px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<main>
+  <div class="logo in d1"><i>S</i>SmartCash POS</div>
+
+  <section id="formView">
+    <h1 class="in d1">انضم لفريق <span>المناديب</span></h1>
+    <p class="sub in d2">بيع نظام كاشير للمحلات، واستلم عمولتك أولاً بأول.</p>
+    <div class="chips in d3">
+      <div class="chip"><b>لحد 50</b><small>دينار عن كل نسخة</small></div>
+      <div class="chip"><b>24</b><small>ساعة وبتوصلك عمولتك</small></div>
+      <div class="chip"><b>0</b><small>خبرة مطلوبة</small></div>
+    </div>
+
+    <form class="card in d4" id="f" novalidate>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off">
+      <label>الاسم الكامل</label>
+      <input name="full_name" required autocomplete="name" placeholder="اسمك الثلاثي">
+      <label>رقم الواتساب</label>
+      <input name="whatsapp" required inputmode="numeric" maxlength="10" placeholder="07XXXXXXXX" dir="ltr" style="text-align:right">
+      <div class="row2">
+        <div><label>المحافظة</label>
+          <select name="governorate" required>
+            <option value="">اختار</option>
+            <option>عجلون</option><option>إربد</option><option>جرش</option><option>عمّان</option><option>الزرقاء</option><option>المفرق</option><option>البلقاء</option><option>مادبا</option><option>الكرك</option><option>الطفيلة</option><option>معان</option><option>العقبة</option>
+          </select></div>
+        <div><label>المنطقة</label><input name="area" placeholder="مثال: كفرنجة"></div>
+      </div>
+      <label>عندك لابتوب؟</label>
+      <div class="seg" id="lap"><button type="button" data-v="1">آه عندي</button><button type="button" data-v="0">لا</button></div>
+      <button type="button" class="loc" id="locBtn">📍 شارك موقعي (اختياري)</button>
+      <button class="go" id="go">قدّم الآن</button>
+      <div class="err" id="err"></div>
+      <p class="fine">بنتواصل معك على الواتساب بعد مراجعة طلبك.</p>
+    </form>
+  </section>
+
+  <section id="done" class="card">
+    <div class="check"><svg viewBox="0 0 52 52"><path d="M14 27l8 8 16-17"/></svg></div>
+    <h2>وصل طلبك بنجاح</h2>
+    <p>رح نراجع طلبك ونتواصل معك على الواتساب خلال وقت قريب.</p>
+  </section>
+</main>
+
+<script src="../config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const sb = supabase.createClient(NAWRAS_CONFIG.url, NAWRAS_CONFIG.anonKey, { auth: { persistSession: false } });
+  let laptop = null, lat = null, lng = null;
+  const openedAt = Date.now();
+
+  $('lap').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    laptop = b.dataset.v === '1';
+    for (const x of $('lap').children) x.classList.toggle('on', x === b);
+  });
+
+  $('locBtn').addEventListener('click', () => {
+    if (!navigator.geolocation) return;
+    $('locBtn').textContent = '⏳ جاري تحديد الموقع…';
+    navigator.geolocation.getCurrentPosition(p => {
+      lat = +p.coords.latitude.toFixed(5); lng = +p.coords.longitude.toFixed(5);
+      $('locBtn').textContent = '✓ تم تحديد موقعك'; $('locBtn').classList.add('ok');
+    }, () => { $('locBtn').textContent = '📍 شارك موقعي (اختياري)'; }, { enableHighAccuracy: true, timeout: 12000 });
+  });
+
+  const toEn = s => s.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g, '');
+
+  $('f').addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = new FormData(e.target), err = $('err');
+    if (f.get('website')) return;
+    if (Date.now() - openedAt < 4000) { err.textContent = 'لحظة… راجع بياناتك وكبس مرة ثانية'; return; }
+    const name = f.get('full_name').trim().replace(/\s+/g, ' ');
+    let wa = toEn(f.get('whatsapp'));
+    if (wa.startsWith('962')) wa = '0' + wa.slice(3);
+    if (wa.length === 9 && wa.startsWith('7')) wa = '0' + wa;
+    if (name.length < 3) return err.textContent = 'اكتب اسمك الكامل';
+    if (!/^07[789]\d{7}$/.test(wa)) return err.textContent = 'رقم الواتساب لازم يكون 10 أرقام ويبلش بـ 07';
+    if (!f.get('governorate')) return err.textContent = 'اختار المحافظة';
+    if (laptop === null) return err.textContent = 'جاوب: عندك لابتوب؟';
+    err.textContent = '';
+    const btn = $('go'); btn.disabled = true; btn.textContent = 'جاري الإرسال…';
+    const lt = (lat && lat > 29 && lat < 34) ? lat : null, lg = (lng && lng > 34 && lng < 40) ? lng : null;
+    const { error } = await sb.from('applications').insert({
+      full_name: name, whatsapp: wa, governorate: f.get('governorate'),
+      area: (f.get('area') || '').trim() || null, has_laptop: laptop, lat: lt, lng: lg });
+    btn.disabled = false; btn.textContent = 'قدّم الآن';
+    if (error) {
+      const m = error.message || '';
+      err.textContent = error.code === '23505' ? 'هالرقم قدّم قبل، طلبك واصل عنا ✓'
+        : m.includes('rate_limit') ? 'في ضغط على التقديم حالياً، جرّب بعد شوي'
+        : m.includes('bad_input') ? 'تأكد من الاسم والمنطقة (بدون روابط أو رموز)'
+        : 'صار خطأ بالاتصال، جرّب مرة ثانية';
+      return;
+    }
+    $('formView').style.display = 'none'; $('done').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+</body>
+</html>

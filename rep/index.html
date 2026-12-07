@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>حسابي · SmartCash POS</title>
+<meta name="theme-color" content="#0b1020">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b18;--bg2:#0b1122;--surface:#0f172b;--surface2:#131c34;--raise:#18223f;--line:rgba(148,163,207,.12);--line2:rgba(148,163,207,.2);
+--ink:#eef2fb;--ink2:#b6c0d9;--mut:#7b87a6;--or:#ff7a1a;--or2:#ff5c00;--gr:#22c55e;--red:#f43f5e;--r:14px;--r2:20px;--sh:0 1px 0 rgba(255,255,255,.04) inset,0 10px 30px -12px rgba(0,0,0,.6)}
+*{box-sizing:border-box;margin:0;min-width:0}
+html,body{overflow-x:hidden}
+body{background:radial-gradient(900px 500px at 100% -10%,rgba(255,122,26,.09),transparent 60%),radial-gradient(700px 400px at -10% 110%,rgba(99,102,241,.08),transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:14.5px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:#ffb37a}
+svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-3px}
+.num{font-feature-settings:"tnum";direction:ltr;unicode-bidi:isolate}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:12px 16px;background:rgba(7,11,24,.75);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-weight:700;font-size:17px;color:#fff;background:linear-gradient(140deg,#ffb36b,var(--or) 50%,var(--or2));box-shadow:0 6px 18px -4px rgba(255,92,0,.6),0 0 0 1px rgba(255,255,255,.12) inset;flex:none}
+.top h1{font-size:15.5px;font-weight:700;line-height:1.3}.top h1 small{display:block;font-size:12px;color:var(--mut);font-weight:500}
+.sp{flex:1}
+.ib{width:40px;height:40px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);cursor:pointer;position:relative;flex:none;display:grid;place-items:center}
+.dot{position:absolute;top:-4px;left:-4px;background:var(--or);color:#fff;border-radius:99px;font-size:10.5px;padding:0 5px;font-weight:700;line-height:17px;min-width:17px;text-align:center}
+.wrap{max-width:680px;margin:0 auto;padding:14px 14px 100px}
+.tabs{position:fixed;bottom:0;left:0;right:0;z-index:20;display:flex;background:rgba(11,17,34,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.tabs button{flex:1;border:0;background:none;color:var(--mut);font-size:11.5px;font-weight:600;padding:5px 0;border-radius:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+.tabs button svg{width:21px;height:21px}
+.tabs button.on{color:#ffb37a}
+.card{background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:var(--r2);padding:16px;margin-bottom:12px;box-shadow:var(--sh);animation:up .35s both}
+.hero{background:linear-gradient(140deg,#1b2550 0%,#24194a 60%,#2b1631 100%);border:1px solid rgba(148,163,207,.22);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,122,26,.35),transparent 70%);left:-80px;top:-110px}
+.hero>*{position:relative}
+.big{font-size:42px;font-weight:700;line-height:1.15;color:#ffb37a;letter-spacing:-.5px}
+.mut{color:var(--mut);font-size:12.5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:16px;padding:12px 14px;animation:up .35s both;box-shadow:var(--sh)}
+.stat b{display:block;font-size:21px;font-weight:700;line-height:1.3;margin-top:2px}.stat span{font-size:12px;color:var(--mut)}
+.prog{height:8px;border-radius:99px;background:rgba(0,0,0,.35);overflow:hidden;margin:12px 0 6px}
+.prog i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--or),#fde68a);transition:width 1s cubic-bezier(.2,.8,.2,1)}
+h2{font-size:15.5px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+h3{font-size:13.5px;font-weight:600;margin:14px 0 6px;color:var(--ink2)}
+label{display:block;font-weight:500;font-size:12.5px;color:var(--ink2);margin:10px 0 5px}
+input,select,textarea{width:100%;height:42px;padding:0 12px;background:var(--bg2);border:1px solid var(--line2);border-radius:11px;outline:none;transition:border-color .15s,box-shadow .15s}
+select option{background:#0f172b}
+input[type=file]{padding-top:8px}
+input:focus,select:focus,textarea:focus{border-color:var(--or);box-shadow:0 0 0 3px rgba(255,122,26,.15)}
+textarea{height:auto;min-height:80px;padding:10px 12px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.b{text-decoration:none;height:42px;padding:0 16px;border-radius:11px;border:1px solid var(--line2);background:var(--raise);color:var(--ink);font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:transform .1s}
+.b:active{transform:scale(.97)}
+.b.or{background:linear-gradient(180deg,#ff8a33,var(--or2));border-color:transparent;color:#fff;box-shadow:0 6px 16px -6px rgba(255,92,0,.7)}
+.b.gr{background:linear-gradient(180deg,#2fd06b,#16a34a);border-color:transparent;color:#fff}
+.b.full{width:100%;height:48px;font-size:15px}
+.b.sm{height:32px;padding:0 12px;font-size:12.5px;border-radius:9px}
+.b:disabled{opacity:.5}
+.seg{display:flex;gap:6px;background:var(--bg2);border:1px solid var(--line);padding:4px;border-radius:12px}
+.seg button{flex:1;height:38px;border-radius:9px;border:0;background:transparent;color:var(--ink2);font-weight:600;cursor:pointer}
+.seg button.on{background:var(--raise);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sale{cursor:pointer;transition:border-color .15s}.sale:active{border-color:var(--line2)}
+.sale .nm{font-weight:600;font-size:15px}
+.tl{position:relative;padding-inline-start:20px;margin-top:6px}
+.tl::before{content:"";position:absolute;inset-inline-start:5px;top:8px;bottom:8px;width:2px;background:var(--line2);border-radius:2px}
+.tl div{position:relative;padding:6px 0;font-size:13.5px}
+.tl div::before{content:"";position:absolute;inset-inline-start:-19px;top:13px;width:10px;height:10px;border-radius:50%;background:var(--or);box-shadow:0 0 0 3px var(--surface)}
+.tl div.cur::before{background:var(--gr);box-shadow:0 0 0 3px var(--surface),0 0 12px var(--gr)}
+.tl small{color:var(--mut)}
+.steps{display:flex;gap:3px;margin-top:12px}
+.steps i{flex:1;height:5px;border-radius:9px;background:rgba(148,163,207,.15)}
+.steps i.on{background:linear-gradient(90deg,var(--or),#ffb37a)}
+.steps.done i.on{background:var(--gr)}
+.steps.cx i{background:rgba(244,63,94,.4)}
+.empty{text-align:center;color:var(--mut);padding:40px 10px}
+.line{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.line:last-child{border:0}.line>span{color:var(--mut)}
+.line b{font-weight:600;text-align:left}
+table.t{width:100%;border-collapse:collapse;font-size:13.5px}
+table.t td{padding:8px 2px;border-bottom:1px dashed var(--line)}
+table.t tr:last-child td{border:0}
+table.t tr.me td{color:#ffb37a;font-weight:700}
+table.t td:last-child{text-align:left;font-weight:600}
+.note{background:rgba(255,122,26,.08);border:1px solid rgba(255,122,26,.3);border-radius:12px;padding:12px;font-size:13.5px;margin:10px 0}
+.note.gr{background:rgba(34,197,94,.07);border-color:rgba(34,197,94,.3)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin-top:14px;color:var(--ink);font-size:14px}
+.chk input{width:20px;height:20px;flex:none;margin-top:3px;accent-color:var(--or)}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(3,6,15,.6);backdrop-filter:blur(3px);display:none;align-items:flex-end;justify-content:center}
+.modal.show{display:flex}
+.sheet{width:min(560px,100%);max-height:92vh;overflow:auto;background:var(--surface);border:1px solid var(--line2);border-radius:var(--r2) var(--r2) 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));animation:sheet .28s cubic-bezier(.2,.8,.2,1)}
+.sheet::before{content:"";display:block;width:40px;height:4px;border-radius:9px;background:var(--line2);margin:-6px auto 12px}
+@media(min-width:700px){.modal{align-items:center}.sheet{border-radius:var(--r2)}.sheet::before{display:none}}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:60;background:var(--raise);border:1px solid var(--line2);padding:10px 16px;border-radius:12px;font-weight:600;font-size:13.5px;display:none;max-width:92vw;box-shadow:0 14px 40px rgba(0,0,0,.5);text-align:center}
+.toast.err{background:#3b0d18;border-color:rgba(244,63,94,.5)}
+.login{max-width:400px;margin:10vh auto 0;padding:0 18px}
+.fab{position:fixed;bottom:86px;left:18px;z-index:21;height:54px;padding:0 20px 0 22px;border-radius:99px;border:0;color:#fff;font-weight:700;font-size:15px;background:linear-gradient(180deg,#ff8a33,var(--or2));box-shadow:0 12px 28px -8px rgba(255,92,0,.8);cursor:pointer;display:flex;align-items:center;gap:8px}
+.fab svg{width:22px;height:22px;stroke-width:2.2}
+.notif{padding:11px 12px;border-radius:12px;border:1px solid var(--line);margin-bottom:8px;font-size:13.5px;background:var(--bg2)}
+.notif.new{background:rgba(255,122,26,.07);border-color:rgba(255,122,26,.3)}
+@keyframes up{from{opacity:0;transform:translateY(6px)}}
+@keyframes sheet{from{transform:translateY(30px);opacity:0}}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l3-2 3 2 2-2 2 2 3-2 3 2V2l-3 2-3-2-2 2-2-2-3 2z"/><path d="M8 9h8M8 13h6"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><path d="M20 12V8H6a2 2 0 0 1 0-4h12v4"/><path d="M4 6v12a2 2 0 0 0 2 2h14v-4"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</svg>
+
+<section id="vLogin" class="login hide">
+  <div style="text-align:center;margin-bottom:18px"><div class="logo" style="margin:0 auto 10px;width:58px;height:58px;font-size:27px">S</div><h1 style="font-size:22px">حساب المندوب</h1><p class="mut">SmartCash POS</p></div>
+  <form class="card" id="loginForm">
+    <label>رقم الهاتف (اسم المستخدم)</label><input name="phone" required inputmode="numeric" maxlength="10" placeholder="07XXXXXXXX" dir="ltr" style="text-align:right">
+    <label>كلمة السر</label><input name="password" type="password" required autocomplete="current-password">
+    <button class="b or full" style="margin-top:16px">دخول</button>
+    <p class="mut" style="text-align:center;margin-top:12px">نسيت كلمة السر؟ تواصل مع الإدارة على الواتساب.</p>
+  </form>
+  <p class="mut" style="text-align:center">ما عندك حساب؟ <a href="../apply/">قدّم من هون</a></p>
+</section>
+
+<section id="vOnboard" class="hide">
+  <header class="top"><div class="logo">S</div><h1>أهلاً فيك بالفريق 👋<small id="obName"></small></h1></header>
+  <main class="wrap">
+    <div class="card hero"><h2>قبل ما تبلش</h2><p class="mut" style="color:#cbd5e1">اقرأ شروط العمل، وعبّي بيانات استلام عمولتك، عشان نحوّلك أولاً بأول بدون ما نسألك كل مرة.</p></div>
+    <div class="card" id="termsBox"></div>
+    <form class="card" id="payForm">
+      <h2>بيانات استلام العمولة</h2>
+      <div class="seg" id="paySeg"><button type="button" class="on" data-v="cliq">CliQ</button><button type="button" data-v="bank">تحويل بنكي</button></div>
+      <div id="pCliq"><label>اسم المستخدم (Alias) على CliQ</label><input name="cliq_alias" dir="ltr" placeholder="مثال: ahmad.k"></div>
+      <div id="pBank" class="hide"><label>اسم البنك</label><input name="bank_name"><label>رقم الحساب أو IBAN</label><input name="iban" dir="ltr"></div>
+      <label>اسم صاحب الحساب (زي ما هو بالبنك)</label><input name="account_holder" required>
+      <label class="chk"><input type="checkbox" name="agree" required> قرأت شروط العمل والعمولات وموافق عليها</label>
+      <button class="b or full" style="margin-top:14px">حفظ والبدء</button>
+      <p class="mut" style="text-align:center;margin-top:8px">لتعديل البيانات بعدين بتبعث طلب للإدارة من حسابك.</p>
+    </form>
+  </main>
+</section>
+
+<section id="vApp" class="hide">
+  <header class="top">
+    <div class="logo">S</div>
+    <h1 id="hName">—<small id="hSub"></small></h1>
+    <div class="sp"></div>
+    <button class="ib" onclick="openNotifs()"><svg class="i"><use href="#i-bell"/></svg><span class="dot hide" id="nDot"></span></button>
+  </header>
+  <main class="wrap">
+    <div id="tHome"></div>
+    <div id="tSales" class="hide"></div>
+    <div id="tMoney" class="hide"></div>
+    <div id="tMe" class="hide"></div>
+  </main>
+  <button class="fab" id="fab" onclick="newSale()"><svg class="i"><use href="#i-plus"/></svg>بيعة جديدة</button>
+  <nav class="tabs" id="tabs">
+    <button class="on" data-t="Home"><svg class="i"><use href="#i-home"/></svg>الرئيسية</button>
+    <button data-t="Sales"><svg class="i"><use href="#i-receipt"/></svg>مبيعاتي</button>
+    <button data-t="Money"><svg class="i"><use href="#i-wallet"/></svg>المالية</button>
+    <button data-t="Me"><svg class="i"><use href="#i-user"/></svg>حسابي</button>
+  </nav>
+</section>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="../config.js"></script>
+<script src="../bio.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sb = supabase.createClient(NAWRAS_CONFIG.url, NAWRAS_CONFIG.anonKey);
+const repEmail = p => `${p}@rep.smartcashpos.app`;
+const money = n => (Math.round((Number(n)||0)*1000)/1000).toLocaleString('en-US') + ' د.أ';
+const dt = s => s ? new Date(s).toLocaleString('ar-JO', { dateStyle:'medium', timeStyle:'short' }) : '—';
+const GOVS = ['عجلون','إربد','جرش','عمّان','الزرقاء','المفرق','البلقاء','مادبا','الكرك','الطفيلة','معان','العقبة'];
+const ACTS = ['سوبرماركت','بقالة','مكتبة','مطعم','ملابس','صيدلية','موبايلات','أخرى'];
+const FLOW = ['registered','review','confirmed','preparing','installing','installed','awaiting_payment','paid','commission_pending','commission_paid'];
+const ST = {
+  registered:['تم تسجيل البيع','#94a3b8','بانتظار مراجعة الإدارة'],
+  review:['قيد مراجعة الإدارة','#38bdf8','الإدارة بتراجع بيانات المحل'],
+  confirmed:['تم تأكيد الطلب','#60a5fa','الطلب مؤكد وبنحضّر'],
+  preparing:['قيد تجهيز النظام','#a78bfa','بنجهّز النظام للمحل'],
+  installing:['قيد التركيب','#c084fc','فريقنا بيركّب النظام'],
+  installed:['تم التركيب بنجاح','#2dd4bf','النظام شغال عند المحل'],
+  awaiting_payment:['بانتظار استلام المبلغ','#fbbf24','بانتظار تأكيد وصول قيمة النظام'],
+  paid:['تم استلام المبلغ','#4ade80','وصل المبلغ'],
+  commission_pending:['العمولة قيد التحويل','#fb923c','عمولتك بتتحوّل خلال 24 ساعة'],
+  commission_paid:['تم تحويل العمولة','#22c55e','وصلتك عمولتك ✓'],
+  cancelled:['ملغاة','#ef4444','البيعة انلغت']};
+const pill = s => { const x = ST[s] || [s,'#94a3b8']; return `<span class="pill" style="background:${x[1]}22;color:${x[1]}">${x[0]}</span>`; };
+const tierFor = n => Math.min(20 + 5*Math.floor((Math.max(n,1)-1)/10), 50);
+const TIERS = [[1,10,20],[11,20,25],[21,30,30],[31,40,35],[41,50,40],[51,60,45],[61,null,50]];
+
+let me = null, sales = [], notifs = [], claim = null, reqs = [], demos = [], tab = 'Home';
+
+function toast(m, err){ const t=$('toast'); t.textContent=m; t.className='toast'+(err?' err':''); t.style.display='block'; clearTimeout(t._h); t._h=setTimeout(()=>t.style.display='none',3800); }
+window.closeModal = () => $('modal').classList.remove('show');
+const sheet = html => { $('sheet').innerHTML = html; $('modal').classList.add('show'); };
+const show = v => { for (const x of ['vLogin','vOnboard','vApp']) $(x).classList.toggle('hide', x!==v); window.scrollTo(0,0); };
+const errMsg = e => (e?.message || '').replace(/^.*?:\s*/,'') || 'صار خطأ، جرّب مرة ثانية';
+
+function termsHTML(){
+  return `<h2>شروط العمل والعمولات</h2>
+  <p>الشغل بالعمولة فقط، بدون راتب ودوام ثابت. العمولة بتنحسب على كل نسخة بيعت بنجاح وتركّبت ووصلنا مبلغها.</p>
+  <h3>عمولة كل نسخة حسب عدد مبيعاتك</h3>
+  <table class="t">${TIERS.map(([a,b,v]) => `<tr><td>${b?`من ${a} لـ ${b}`:`من ${a} وطالع`}</td><td>${v} دينار</td></tr>`).join('')}</table>
+  <p class="mut" style="margin-top:6px">كل شريحة بتنطبق على المبيعات اللي ضمنها، بدون أثر رجعي. الحد الأعلى 50 دينار. المبيعات الملغاة أو غير المكتملة ما بتنحسب.</p>
+  <h3>الصرف خلال 24 ساعة</h3>
+  <p>بعد التركيب وتأكيد وصول المبلغ لحسابنا، بتتحوّل عمولتك خلال 24 ساعة كحد أقصى على CliQ أو حسابك البنكي.</p>
+  <h3>ملاحظات</h3>
+  <p class="mut">ما بتقدر تسجّل محل مسجّل عند مندوب ثاني. يحق للإدارة إلغاء حساب أي مندوب خالف الشروط أو ما حقق مبيعات لفترة، وبتتحوّل إله أي عمولات مستحقة قبل الإلغاء.</p>`;
+}
+
+// ---------- الدخول ----------
+async function boot(){
+  const { data:{ session } } = await sb.auth.getSession();
+  if (!session) return show('vLogin');
+  const { data, error } = await sb.from('profiles').select('*').eq('id', session.user.id).single();
+  if (error || !data) { await sb.auth.signOut(); return show('vLogin'); }
+  me = data;
+  if (me.role === 'admin') { location.href = '../admin/'; return; }
+  if (me.status !== 'active') { await sb.auth.signOut(); show('vLogin'); return toast(me.status==='archived' ? 'هالحساب منتهي. تواصل مع الإدارة' : 'حسابك موقوف حالياً. تواصل مع الإدارة', true); }
+  if (Bio.enabled('rep', me.id) && !Bio.isOpen('rep')) {
+    if (!await Bio.lock('rep', me.id, 'أهلاً ' + (me.full_name||'').split(' ')[0])) { await sb.auth.signOut(); return show('vLogin'); }
+  }
+  if (!me.payout_method || !me.accepted_terms_at) return onboard();
+  show('vApp'); $('hName').firstChild.textContent = me.full_name; $('hSub').textContent = `مندوب #${me.rep_no} · ${me.region||''}`;
+  await load(); listen();
+  if (justLogged) { justLogged = false; Bio.offer('rep', me.id, me.phone || me.full_name); }
+}
+let justLogged = false;
+$('loginForm').addEventListener('submit', async e => {
+  e.preventDefault(); const f = new FormData(e.target);
+  let p = f.get('phone').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'');
+  if (p.length === 9) p = '0' + p;
+  const { error } = await sb.auth.signInWithPassword({ email: repEmail(p), password: f.get('password').trim() });
+  if (error) return toast(/banned/i.test(error.message) ? 'حسابك موقوف. تواصل مع الإدارة' : 'الرقم أو كلمة السر غلط', true);
+  Bio.markOpen('rep'); justLogged = true;
+  boot();
+});
+window.logout = async () => { await sb.auth.signOut(); location.reload(); };
+
+// ---------- أول دخول ----------
+let payM = 'cliq';
+function onboard(){
+  show('vOnboard'); $('obName').textContent = me.full_name; $('termsBox').innerHTML = termsHTML();
+}
+$('paySeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; payM = b.dataset.v;
+  for (const x of $('paySeg').children) x.classList.toggle('on', x===b);
+  $('pCliq').classList.toggle('hide', payM!=='cliq'); $('pBank').classList.toggle('hide', payM!=='bank'); });
+$('payForm').addEventListener('submit', async e => {
+  e.preventDefault(); const f = new FormData(e.target);
+  const v = k => (f.get(k)||'').trim();
+  if (payM==='cliq' && !v('cliq_alias')) return toast('اكتب اسم CliQ', true);
+  if (payM==='bank' && (!v('bank_name') || !v('iban'))) return toast('اكتب اسم البنك ورقم الحساب', true);
+  if (!v('account_holder')) return toast('اكتب اسم صاحب الحساب', true);
+  const { error } = await sb.from('profiles').update({ payout_method: payM, cliq_alias: payM==='cliq'?v('cliq_alias'):null,
+    bank_name: payM==='bank'?v('bank_name'):null, iban: payM==='bank'?v('iban'):null, account_holder: v('account_holder'),
+    accepted_terms_at: new Date().toISOString() }).eq('id', me.id);
+  if (error) return toast(errMsg(error), true);
+  toast('أهلاً فيك بالفريق 🎉'); boot();
+});
+
+// ---------- البيانات ----------
+async function load(){
+  const [s, n, c, r] = await Promise.all([
+    sb.from('sales').select('*, sale_events(*)').order('created_at', { ascending:false }),
+    sb.from('notifications').select('*').eq('user_id', me.id).order('created_at', { ascending:false }).limit(50),
+    Promise.resolve({ data:null }),
+    sb.from('rep_requests').select('*').eq('rep_id', me.id).order('created_at', { ascending:false })]);
+  sales = s.data || []; notifs = n.data || []; claim = c.data; reqs = r.data || [];
+  demos = (await sb.from('demo_requests').select('*').eq('rep_id', me.id).order('created_at', { ascending:false }).limit(5)).data || [];
+  render();
+}
+function listen(){
+  sb.channel('rep-'+me.id)
+    .on('postgres_changes', { event:'INSERT', schema:'public', table:'notifications', filter:`user_id=eq.${me.id}` }, p => { toast('🔔 ' + p.new.body); load(); })
+    .subscribe();
+}
+function fin(){
+  const counted = sales.filter(s => s.money_received_at);
+  const sum = (a, f) => a.reduce((t, x) => t + (Number(f(x))||0), 0);
+  const tot = x => (+x.commission||0) + (+x.bonus||0);
+  return {
+    total: sales.filter(s => s.status!=='cancelled').length,
+    value: sum(sales.filter(s => s.status!=='cancelled'), s => s.price),
+    approved: counted.length,
+    earned: sum(counted, tot),
+    pending: sum(sales.filter(s => s.status==='commission_pending'), tot),
+    paid: sum(sales.filter(s => s.status==='commission_paid'), tot),
+    bonus: sum(counted, s => s.bonus),
+    inProgress: sales.filter(s => !['commission_paid','cancelled'].includes(s.status)).length };
+}
+function render(){
+  const unread = notifs.filter(n => !n.read).length;
+  $('nDot').textContent = unread; $('nDot').classList.toggle('hide', !unread);
+  renderHome(); renderSales(); renderMoney(); renderMe();
+}
+
+// ---------- الرئيسية ----------
+function renderHome(){
+  const f = fin(); const next = f.approved + 1; const cur = tierFor(next);
+  const inTier = f.approved % 10; const left = 10 - inTier;
+  $('tHome').innerHTML = `
+    <div class="card hero">
+      <p class="mut" style="color:#cbd5e1">عمولتك على البيعة الجاية</p>
+      <div class="big">${cur} <span style="font-size:20px">دينار</span></div>
+      ${cur < 50 ? `<div class="prog"><i style="width:${inTier*10}%"></i></div><p class="mut" style="color:#cbd5e1">باقيلك <b style="color:#fff">${left}</b> بيعات معتمدة وبتصير عمولتك <b style="color:#fdba74">${cur+5} دينار</b></p>`
+        : `<p style="margin-top:6px">🏆 وصلت أعلى شريحة!</p>`}
+    </div>
+    <div class="grid">
+      <div class="stat"><span>مبيعاتي</span><b>${f.total}</b></div>
+      <div class="stat"><span>شغالة هسا</span><b style="color:#60a5fa">${f.inProgress}</b></div>
+      <div class="stat"><span>قيد التحويل</span><b style="color:#fb923c">${money(f.pending)}</b></div>
+      <div class="stat"><span>وصلني</span><b style="color:#4ade80">${money(f.paid)}</b></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <div class="row"><h2 style="margin:0">آخر التحديثات</h2><span class="sp"></span><button class="b sm" onclick="openNotifs()">الكل</button></div>
+      ${notifs.slice(0,4).map(n => `<div class="notif ${n.read?'':'new'}" style="margin-top:8px">${esc(n.body)}<br><small class="mut">${dt(n.created_at)}</small></div>`).join('') || '<p class="mut" style="margin-top:8px">لسا ما في تحديثات. سجّل أول بيعة من زر «بيعة جديدة»</p>'}
+    </div>
+    ${sales.length ? '' : `<div class="card note"><b>كيف تبلش؟</b><br>اعرض النظام على المحلات اللي حواليك، ولما صاحب المحل يوافق، اكبس «بيعة جديدة» وسجّل بياناته. إحنا بنكمّل الباقي.</div>`}`;
+}
+
+// ---------- المبيعات ----------
+function progress(s){
+  if (s.status==='cancelled') return `<div class="steps cx">${FLOW.map(()=>'<i></i>').join('')}</div>`;
+  const i = FLOW.indexOf(s.status);
+  return `<div class="steps ${s.status==='commission_paid'?'done':''}">${FLOW.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div>`;
+}
+function renderSales(){
+  $('tSales').innerHTML = `<h2>مبيعاتي (${sales.length})</h2>` + (sales.map((s,i) => `
+    <div class="card sale" style="animation-delay:${Math.min(i,8)*.04}s" onclick="openSale('${s.id}')">
+      <div class="row"><span class="nm">${esc(s.shop_name)}</span><span class="sp"></span>${pill(s.status)}</div>
+      <div class="mut">#${s.sale_no} · ${esc(s.owner_name)} · ${esc(s.governorate||'')} · ${dt(s.created_at)}</div>
+      ${progress(s)}
+      <div class="mut" style="margin-top:6px">${esc(ST[s.status]?.[2]||'')}${s.status==='commission_pending'?` · الموعد: <b style="color:#fdba74">${dt(s.payout_due_at)}</b>`:''}${s.commission!=null?` · عمولتك: <b style="color:#4ade80">${money(+s.commission + +s.bonus)}</b>`:''}</div>
+    </div>`).join('') || '<div class="empty">لسا ما سجّلت بيعات.<br>اكبس «بيعة جديدة» لتسجّل أول بيعة</div>');
+}
+window.openSale = id => {
+  const s = sales.find(x => x.id===id);
+  const ev = (s.sale_events||[]).slice().sort((a,b)=>a.id-b.id);
+  sheet(`<div class="row"><h2 style="margin:0">${esc(s.shop_name)}</h2><span class="sp"></span>${pill(s.status)}</div>
+    <p class="mut">بيعة رقم #${s.sale_no}</p>
+    ${s.status_reason?`<div class="note">${s.status==='cancelled'?'❌ سبب الإلغاء: ':'📝 '}${esc(s.status_reason)}</div>`:''}
+    ${s.commission!=null?`<div class="note gr"><div class="line"><span>عمولة البيعة</span><b>${money(s.commission)}</b></div>${+s.bonus?`<div class="line"><span>إضافة</span><b>${money(s.bonus)}</b></div>`:''}<div class="line"><span>الإجمالي</span><b>${money(+s.commission + +s.bonus)}</b></div>
+      ${s.status==='commission_pending'?`<div class="line"><span>موعد التحويل المتوقع</span><b>${dt(s.payout_due_at)}</b></div>`:''}${s.payout_paid_at?`<div class="line"><span>تاريخ التحويل</span><b>${dt(s.payout_paid_at)}</b></div>`:''}${s.payout_ref?`<div class="line"><span>رقم العملية</span><b>${esc(s.payout_ref)}</b></div>`:''}</div>`:''}
+    <h3>مراحل البيعة</h3>
+    <div class="tl">${ev.map((e,k)=>`<div class="${k===ev.length-1?'cur':''}"><b>${esc(ST[e.status]?.[0]||e.status)}</b><br><small>${dt(e.created_at)} · ${esc(e.by_name||'')}</small>${e.note?`<br><small style="color:#e2e8f0">${esc(e.note)}</small>`:''}</div>`).join('')}</div>
+    <h3>بيانات المحل</h3>
+    <div class="line"><span>صاحب المحل</span><b>${esc(s.owner_name)}</b></div>
+    <div class="line"><span>الهاتف</span><b dir="ltr">${esc(s.shop_phone)}</b></div>
+    <div class="line"><span>النشاط</span><b>${esc(s.activity||'—')}</b></div>
+    <div class="line"><span>المكان</span><b>${esc(s.governorate||'')} ${esc(s.area||'')}</b></div>
+    ${s.address?`<div class="line"><span>العنوان</span><b>${esc(s.address)}</b></div>`:''}
+    <div class="line"><span>قيمة النظام</span><b>${money(s.price)}</b></div>
+    <div class="line"><span>طريقة الدفع</span><b>${esc(s.payment_method||'—')}</b></div>
+    ${s.notes?`<div class="line"><span>ملاحظات</span><b>${esc(s.notes)}</b></div>`:''}
+    <div class="row" style="margin-top:14px">
+      ${s.status==='registered'?`<button class="b" onclick="editSale('${s.id}')">✏️ تعديل</button>`:''}
+      ${s.status!=='registered'?`<button class="b" onclick="newReq('commission_review','${s.id}')">⚖️ طلب مراجعة</button>`:''}
+      <button class="b" onclick="closeModal()">إغلاق</button>
+    </div>`);
+};
+function saleForm(s = {}){
+  return `<div class="g2"><div><label>اسم المحل *</label><input id="sShop" value="${esc(s.shop_name||'')}"></div><div><label>صاحب المحل *</label><input id="sOwner" value="${esc(s.owner_name||'')}"></div></div>
+    <div class="g2"><div><label>هاتف المحل *</label><input id="sPhone" inputmode="numeric" dir="ltr" value="${esc(s.shop_phone||'')}"></div>
+    <div><label>النشاط</label><select id="sAct">${ACTS.map(a=>`<option ${a===s.activity?'selected':''}>${a}</option>`).join('')}</select></div></div>
+    <div class="g2"><div><label>المحافظة *</label><select id="sGov">${GOVS.map(g=>`<option ${g===(s.governorate||me.region)?'selected':''}>${g}</option>`).join('')}</select></div><div><label>المنطقة</label><input id="sArea" value="${esc(s.area||'')}"></div></div>
+    <label>العنوان (وصف المكان)</label><input id="sAddr" value="${esc(s.address||'')}">`;
+}
+window.newSale = () => {
+  if (me.status !== 'active') return toast('حسابك مش مفعّل', true);
+  sheet(`<h2>تسجيل بيعة جديدة</h2>${saleForm()}
+    <div class="g2"><div><label>قيمة النظام (دينار) *</label><input id="sPrice" type="number" step="0.5" min="0" inputmode="decimal"></div>
+    <div><label>طريقة الدفع</label><select id="sPay"><option>كاش</option><option>CliQ</option><option>تحويل بنكي</option><option>أقساط</option></select></div></div>
+    <label>ملاحظات</label><textarea id="sNotes" placeholder="أي تفاصيل بتساعدنا: وقت مناسب للتركيب، عدد الأجهزة…"></textarea>
+    <button class="b or full" id="sBtn" style="margin-top:14px" onclick="saveSale()">تسجيل البيعة</button>`);
+};
+function readSale(){
+  const v = id => $(id)?.value.trim() || '';
+  const phone = v('sPhone').replace(/\D/g,'');
+  if (!v('sShop') || !v('sOwner')) throw new Error('اكتب اسم المحل وصاحبه');
+  if (phone.length < 9) throw new Error('رقم هاتف المحل غلط');
+  return { shop_name:v('sShop'), owner_name:v('sOwner'), shop_phone:phone, activity:v('sAct'), governorate:v('sGov'), area:v('sArea')||null, address:v('sAddr')||null };
+}
+window.saveSale = async () => {
+  let d; try { d = readSale(); } catch(e) { return toast(e.message, true); }
+  const price = Number($('sPrice').value); if (!(price > 0)) return toast('اكتب قيمة النظام', true);
+  Object.assign(d, { price, payment_method:$('sPay').value, notes:$('sNotes').value.trim()||null });
+  const btn = $('sBtn'); btn.disabled = true; btn.textContent = 'جاري التسجيل…';
+  const { error } = await sb.from('sales').insert(d);
+  btn.disabled = false; btn.textContent = 'تسجيل البيعة';
+  if (error) return toast(errMsg(error), true);
+  closeModal(); toast('✅ انسجلت البيعة ووصلت للإدارة'); await load(); document.querySelector('[data-t=Sales]').click();
+};
+window.editSale = id => {
+  const s = sales.find(x => x.id===id);
+  sheet(`<h2>تعديل بيانات المحل</h2>${saleForm(s)}<label>ملاحظات</label><textarea id="sNotes">${esc(s.notes||'')}</textarea>
+    <button class="b or full" style="margin-top:14px" onclick="saveEdit('${id}')">حفظ</button>`);
+};
+window.saveEdit = async id => {
+  let d; try { d = readSale(); } catch(e) { return toast(e.message, true); }
+  d.notes = $('sNotes').value.trim();
+  const { error } = await sb.rpc('rep_edit_sale', { p_id:id, p:d });
+  if (error) return toast(errMsg(error), true);
+  closeModal(); toast('انحفظ ✓'); load();
+};
+
+// ---------- المالية ----------
+function renderMoney(){
+  const f = fin(); const cur = tierFor(f.approved + 1);
+  const curTier = TIERS.find(([a,b]) => f.approved + 1 >= a && (!b || f.approved + 1 <= b));
+  const tx = sales.filter(s => s.money_received_at);
+  $('tMoney').innerHTML = `
+    <div class="card hero"><p class="mut" style="color:#cbd5e1">إجمالي العمولات المكتسبة</p><div class="big">${money(f.earned)}</div></div>
+    <div class="grid">
+      <div class="stat"><span>عدد النسخ المباعة</span><b>${f.total}</b></div>
+      <div class="stat"><span>قيمة مبيعاتي</span><b>${money(f.value)}</b></div>
+      <div class="stat"><span>العمولات المعتمدة</span><b>${f.approved}</b></div>
+      <div class="stat"><span>عمولة النسخة الحالية</span><b style="color:#fdba74">${cur} دينار</b></div>
+      <div class="stat"><span>قيد التحويل</span><b style="color:#fb923c">${money(f.pending)}</b></div>
+      <div class="stat"><span>المدفوعة</span><b style="color:#4ade80">${money(f.paid)}</b></div>
+    </div>
+    <div class="card"><h2>سجل التحويلات</h2>
+      ${tx.map(s => `<div class="line"><span>#${s.sale_no} ${esc(s.shop_name)}<br><small class="mut">${s.payout_paid_at?'حُوّلت '+dt(s.payout_paid_at)+(s.payout_ref?' · '+esc(s.payout_ref):''):'الموعد: '+dt(s.payout_due_at)}</small></span><b style="color:${s.payout_paid_at?'#4ade80':'#fb923c'}">${money(+s.commission + +s.bonus)}</b></div>`).join('') || '<p class="mut">لسا ما في تحويلات.</p>'}
+    </div>
+    <div class="card"><h2>شرائح العمولة</h2><table class="t">${TIERS.map(t => `<tr class="${t===curTier?'me':''}"><td>${t===curTier?'👉 ':''}${t[1]?`من ${t[0]} لـ ${t[1]}`:`من ${t[0]} وطالع`}</td><td>${t[2]} دينار</td></tr>`).join('')}</table></div>`;
+}
+// ---------- حسابي ----------
+function renderMe(){
+  const RQ = { payout_change:'تعديل بيانات التحويل', commission_review:'مراجعة عمولة', general:'استفسار' };
+  $('tMe').innerHTML = `
+    <div class="card"><h2>🔑 كود النسخة التجريبية</h2>
+      <p class="mut">لما تقفل النسخة التجريبية على لابتوبك (أول مرة وكل 6 ساعات)، انسخ «كود الفحص» من الشاشة والصقه هون. لما توافق الإدارة بيطلعلك كود الفتح.</p>
+      <div class="row" style="margin-top:10px;flex-wrap:nowrap"><input id="dCh" placeholder="ABCDE-FGHJK-WXYZ" dir="ltr" style="text-align:center;letter-spacing:1px;flex:1"><button class="b or" onclick="sendDemo()">إرسال</button></div>
+      ${demos.map(d => `<div class="notif ${d.status==='approved'?'new':''}" style="margin-top:8px">
+        <div class="row"><span class="num mut">${esc(d.device)}-${esc(d.nonce)}</span><span class="sp"></span><span class="mut">${dt(d.created_at)}</span></div>
+        ${d.status==='approved'?`<div class="row" style="margin-top:6px"><b class="num" style="font-size:20px;letter-spacing:2px;color:#ffb37a">${esc(d.code)}</b><span class="sp"></span><button class="b sm" onclick="navigator.clipboard.writeText('${esc(d.code)}').then(()=>toast('انسخ ✓'))">نسخ</button></div>`
+          : d.status==='pending'?'<div class="mut" style="margin-top:4px">⏳ بانتظار موافقة الإدارة</div>':'<div class="mut" style="margin-top:4px;color:#fda4af">مرفوض. تواصل مع الإدارة</div>'}
+      </div>`).join('')}
+    </div>
+    <div class="card"><h2>بياناتي</h2>
+      <div class="line"><span>الاسم</span><b>${esc(me.full_name)}</b></div>
+      <div class="line"><span>رقم المندوب</span><b>#${me.rep_no}</b></div>
+      <div class="line"><span>الهاتف</span><b dir="ltr">${esc(me.phone)}</b></div>
+      <div class="line"><span>المنطقة</span><b>${esc(me.region||'')} ${esc(me.area||'')}</b></div>
+      <div class="line"><span>تاريخ الانضمام</span><b>${new Date(me.created_at).toLocaleDateString('ar-JO')}</b></div>
+      <div class="line"><span>الحالة</span><b style="color:#4ade80">نشط</b></div>
+    </div>
+    <div class="card"><h2>استلام العمولة</h2>
+      <div class="line"><span>الطريقة</span><b>${me.payout_method==='bank'?'تحويل بنكي':'CliQ'}</b></div>
+      ${me.payout_method==='bank'?`<div class="line"><span>البنك</span><b>${esc(me.bank_name)}</b></div><div class="line"><span>الحساب</span><b dir="ltr">${esc(me.iban)}</b></div>`:`<div class="line"><span>CliQ</span><b dir="ltr">${esc(me.cliq_alias)}</b></div>`}
+      <div class="line"><span>صاحب الحساب</span><b>${esc(me.account_holder)}</b></div>
+      <button class="b" style="margin-top:10px" onclick="newReq('payout_change')">✏️ طلب تعديل</button>
+    </div>
+    <div class="card"><div class="row"><h2 style="margin:0">طلباتي للإدارة</h2><span class="sp"></span><button class="b sm or" onclick="newReq('general')">طلب جديد</button></div>
+      ${reqs.map(r => `<div class="notif" style="margin-top:8px"><b>${RQ[r.kind]}</b> · <span class="mut">${r.status==='open'?'⏳ مفتوح':'✅ تم الرد'} · ${dt(r.created_at)}</span><br>${esc(r.message)}${r.admin_reply?`<div class="note gr" style="margin:6px 0 0">الإدارة: ${esc(r.admin_reply)}</div>`:''}</div>`).join('') || '<p class="mut" style="margin-top:8px">ما في طلبات.</p>'}
+    </div>
+    <div class="card"><button class="b full" onclick="sheet(termsHTML() + '<button class=&quot;b full&quot; style=&quot;margin-top:12px&quot; onclick=&quot;closeModal()&quot;>إغلاق</button>')">📜 شروط العمل والعمولات</button>
+      <p class="mut" style="text-align:center;margin-top:6px">وافقت عليها بتاريخ ${dt(me.accepted_terms_at)}</p>
+      <button class="b full" style="margin-top:10px" id="bioBtn" onclick="bioToggle()">${Bio.enabled('rep', me.id) ? '🔒 إيقاف الدخول بالبصمة' : '👆 تفعيل الدخول بالبصمة أو الوجه'}</button>
+      <button class="b full" style="margin-top:10px;color:#fca5a5" onclick="logout()">تسجيل خروج</button></div>`;
+}
+window.bioToggle = async () => {
+  try {
+    const on = await Bio.toggle('rep', me.id, me.phone || me.full_name);
+    toast(on ? 'تفعّل الدخول بالبصمة ✓' : 'انوقف الدخول بالبصمة');
+  } catch (e) { toast(e.name === 'NotAllowedError' ? 'انلغت العملية' : (e.message || 'ما زبطت'), true); }
+  $('bioBtn').textContent = Bio.enabled('rep', me.id) ? '🔒 إيقاف الدخول بالبصمة' : '👆 تفعيل الدخول بالبصمة أو الوجه';
+}
+window.termsHTML = termsHTML; window.sheet = sheet;
+window.sendDemo = async () => {
+  const n = ($('dCh').value || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (n.length !== 14 || /[^A-Z2-9]/.test(n)) return toast('كود الفحص لازم يكون 14 حرف مثل ABCDE-FGHJK-WXYZ', true);
+  const device = `${n.slice(0,5)}-${n.slice(5,10)}`, nonce = n.slice(10);
+  if (demos.some(d => d.device===device && d.nonce===nonce && d.status!=='rejected')) return toast('بعثت هالكود قبل. استنى الموافقة', true);
+  const { error } = await sb.from('demo_requests').insert({ rep_id: me.id, device, nonce });
+  if (error) return toast(errMsg(error), true);
+  toast('✅ انبعت للإدارة'); load();
+};
+window.newReq = (kind, saleId) => {
+  const T = { payout_change:['✏️ تعديل بيانات التحويل','اكتب البيانات الجديدة: CliQ أو البنك ورقم الحساب واسم صاحب الحساب'],
+    commission_review:['⚖️ طلب مراجعة','اشرح شو المشكلة أو الاختلاف بالعمولة أو سبب التأخير'],
+    general:['💬 طلب للإدارة','اكتب استفسارك أو طلبك'] }[kind];
+  sheet(`<h2>${T[0]}</h2>${saleId?`<p class="mut">بخصوص البيعة #${sales.find(s=>s.id===saleId)?.sale_no}</p>`:''}
+    <label>${T[1]}</label><textarea id="rMsg" style="min-height:110px"></textarea>
+    <button class="b or full" style="margin-top:12px" onclick="sendReq('${kind}', ${saleId?`'${saleId}'`:'null'})">إرسال</button>`);
+};
+window.sendReq = async (kind, saleId) => {
+  const msg = $('rMsg').value.trim(); if (msg.length < 3) return toast('اكتب طلبك', true);
+  const { error } = await sb.from('rep_requests').insert({ rep_id:me.id, kind, sale_id:saleId, message:msg });
+  if (error) return toast(errMsg(error), true);
+  closeModal(); toast('✅ وصل طلبك للإدارة'); load(); document.querySelector('[data-t=Me]').click();
+};
+
+// ---------- الإشعارات ----------
+window.openNotifs = async () => {
+  sheet(`<h2>الإشعارات</h2>${notifs.map(n => `<div class="notif ${n.read?'':'new'}">${esc(n.body)}<br><small class="mut">${dt(n.created_at)}</small></div>`).join('') || '<p class="mut">ما في إشعارات</p>'}<button class="b full" onclick="closeModal()">إغلاق</button>`);
+  if (notifs.some(n => !n.read)) {
+    await sb.from('notifications').update({ read:true }).eq('user_id', me.id).eq('read', false);
+    notifs.forEach(n => n.read = true); render();
+  }
+};
+
+// ---------- التبويبات ----------
+$('tabs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; tab = b.dataset.t;
+  for (const x of $('tabs').children) x.classList.toggle('on', x===b);
+  for (const t of ['Home','Sales','Money','Me']) $('t'+t).classList.toggle('hide', t!==tab);
+  window.scrollTo(0,0);
+});
+
+boot();
+})();
+</script>
+</body>
+</html>
